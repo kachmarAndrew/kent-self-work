@@ -145,3 +145,17 @@ body {
   vertical-align: -0.125em;
   flex-shrink: 0;
 }
+
+/* ───── Swiper: базова розмітка до підвантаження бібліотеки (без стрибка макета) ───── */
+.reviews-swiper { overflow: hidden; min-height: 17rem; }
+.reviews-swiper .swiper-wrapper { display: flex; }
+.reviews-swiper .swiper-slide { flex: 0 0 100%; }
+@media (min-width: 768px) { .reviews-swiper .swiper-slide { flex-basis: calc(50% - 12px); margin-right: 24px; } }
+@media (min-width: 1024px) { .reviews-swiper .swiper-slide { flex-basis: calc(33.333% - 16px); } }
+
+/* ───── Доступність: цільові зони пагінації ≥ 24×24 px (WCAG 2.2, Lighthouse target-size) ───── */
+.reviews-swiper .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  margin: 0 7px !important;
+}

@@ -1,0 +1,137 @@
+/* ============================================================
+   KENT — Lab 07: custom-styles.css
+   Тільки те, що не варто виражати утилітами Tailwind:
+   дизайн-токени ЛР4, градієнти, псевдоелементи, keyframes.
+   ============================================================ */
+
+:root {
+  --kent-bg: #111111;
+  --kent-bg-alt: #161616;
+  --kent-card: #1a1a1a;
+  --kent-border: #2e2e2e;
+  --kent-accent: #e31e24;
+  --kent-accent-dark: #b3141a;
+  --kent-text-muted: #aaaaaa;
+  --kent-radius: 12px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--kent-bg);
+  color: #ffffff;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+/* Акцент у логотипі (як у ЛР5) */
+.logo-accent {
+  color: var(--kent-accent);
+}
+
+/* Затемнення фону hero: складний градієнт з накладанням на фото */
+.hero-bg {
+  background-image:
+    linear-gradient(90deg, rgba(17, 17, 17, 0.96) 0%, rgba(17, 17, 17, 0.78) 45%, rgba(17, 17, 17, 0.35) 100%),
+    url("../assets/images/hero-bg.webp");
+  background-size: cover;
+  background-position: center right;
+}
+
+@media (max-width: 767px) {
+  .hero-bg {
+    background-image:
+      linear-gradient(180deg, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0.8) 100%),
+      url("../assets/images/hero-bg.webp");
+  }
+}
+
+/* Градієнтний текст заголовка */
+.text-gradient {
+  background: linear-gradient(90deg, #ffffff 0%, #ff8a8a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Підкреслення активного пункту меню (псевдоелемент) */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.4rem;
+  height: 2px;
+  background: var(--kent-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Власний чекбокс згоди */
+.consent-box:checked {
+  background-color: var(--kent-accent);
+  border-color: var(--kent-accent);
+}
+
+/* Пульсація індикатора «акція» */
+@keyframes kent-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227, 30, 36, 0.55); }
+  50% { box-shadow: 0 0 0 8px rgba(227, 30, 36, 0); }
+}
+.pulse-dot {
+  animation: kent-pulse 2s infinite;
+}
+
+/* Повага до налаштування «зменшити рух» */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pulse-dot { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ───── Swiper (ЛР10): тема під дизайн-систему ───── */
+.reviews-swiper {
+  --swiper-theme-color: #e31e24;
+  --swiper-pagination-bullet-inactive-color: #ffffff;
+  --swiper-pagination-bullet-inactive-opacity: 0.4;
+  padding-bottom: 3rem;
+}
+
+.reviews-prev,
+.reviews-next {
+  --swiper-navigation-size: 18px;
+  width: 44px;
+  height: 44px;
+  margin-top: -2.5rem;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  top: 50%;
+}
+
+.reviews-prev { left: 0; }
+.reviews-next { right: 0; }
+
+/* Mobile: стрілки в нижньому рядку поруч із пагінацією, щоб не перекривати текст відгуку */
+@media (max-width: 639px) {
+  .reviews-prev,
+  .reviews-next {
+    top: auto;
+    bottom: 0;
+    margin-top: 0;
+  }
+  .reviews-prev { left: 0; }
+  .reviews-next { right: 0; }
+  .reviews-swiper { padding-bottom: 3.5rem; }
+  .reviews-swiper .swiper-pagination { bottom: 0.9rem; }
+}

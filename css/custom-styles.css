@@ -135,3 +135,13 @@ body {
   .reviews-swiper { padding-bottom: 3.5rem; }
   .reviews-swiper .swiper-pagination { bottom: 0.9rem; }
 }
+
+/* ───── Іконки (SVG-спрайт замість Font Awesome) ───── */
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}

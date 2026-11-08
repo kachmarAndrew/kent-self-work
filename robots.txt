@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kachmarandrew.github.io/kent-final-release/sitemap.xml

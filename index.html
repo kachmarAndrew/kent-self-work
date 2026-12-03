@@ -518,10 +518,17 @@
                 <dl class="mt-6 space-y-2 text-sm">
                     <div class="flex justify-between gap-4 border-b border-kent-border pb-2"><dt class="text-neutral-300">Товар</dt><dd id="bd-goods" data-role="goods" class="font-semibold">—</dd></div>
                     <div class="flex justify-between gap-4 border-b border-kent-border pb-2"><dt class="text-neutral-300">Послуга викупу (10%, мін. 150 ₴)</dt><dd id="bd-fee" data-role="fee" class="font-semibold">—</dd></div>
-                    <div class="flex justify-between gap-4 border-b border-kent-border pb-2"><dt class="text-neutral-300">Доставка</dt><dd id="bd-delivery" data-role="delivery-cost" class="font-semibold">—</dd></div>
+                    <div class="border-b border-kent-border pb-2">
+                        <div class="flex justify-between gap-4"><dt class="text-neutral-300">Доставка</dt><dd id="bd-delivery" data-role="delivery-cost" class="font-semibold">—</dd></div>
+                        <p data-role="delivery-note" class="mt-1 text-xs leading-relaxed text-neutral-400"></p>
+                    </div>
                     <div class="flex justify-between gap-4 border-b border-kent-border pb-2"><dt class="text-neutral-300">Страхування</dt><dd id="bd-insurance" data-role="insurance-cost" class="font-semibold">—</dd></div>
                     <div class="flex justify-between gap-4"><dt class="text-neutral-300">Прискорений викуп</dt><dd id="bd-express" data-role="express-cost" class="font-semibold">—</dd></div>
                 </dl>
+                <button type="button" data-role="send" class="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 text-base font-semibold transition-colors duration-200 hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper-plane"></use></svg> Замовити цей розрахунок
+                </button>
+                <p class="mt-2 text-xs text-neutral-400">Розрахунок підставиться у форму зв'язку нижче — залишиться вказати контакти.</p>
             </aside>
         </div>
     </section>

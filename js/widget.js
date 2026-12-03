@@ -7,7 +7,14 @@
   var RATE = 41.5; // демонстраційний курс, ₴ за 1 $
   var LIMITS = { priceMin: 0.01, priceMax: 5000, qtyMin: 1, qtyMax: 20 };
   var WEIGHT = { shoes: 1.2, clothes: 0.6, accessories: 0.3 }; // кг на одиницю
-  var DELIVERY = { nova: { base: 80, perKg: 20 }, ukr: { base: 50, perKg: 12 }, meest: { base: 70, perKg: 15 } };
+  var DELIVERY = {
+    nova: { name: 'Нова пошта', base: 80, perKg: 20, days: '1–3 дні' },
+    ukr: { name: 'Укрпошта', base: 50, perKg: 12, days: '3–7 днів' },
+    meest: { name: 'Meest', base: 70, perKg: 15, days: '2–4 дні' },
+  };
+  var CATEGORY_NAME = { shoes: 'Взуття', clothes: 'Одяг', accessories: 'Аксесуари' };
+  var MARK = 'Розрахунок з калькулятора:';
+  var kg = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 1 });
   var FEE_RATE = 0.1, FEE_MIN = 150, INSURANCE_RATE = 0.02, EXPRESS_PRICE = 250;
   var fmt = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 0 });
   var DASH = '—';
@@ -52,7 +59,35 @@
       return msg ? null : v;
     }
 
-    function reset() { OUTPUTS.forEach(function (r) { show(r, DASH); }); }
+    var sendBtn = q('send');
+    var last = null; // останній валідний розрахунок
+
+    function reset() {
+      OUTPUTS.forEach(function (r) { show(r, DASH); });
+      show('delivery-note', '');
+      last = null;
+      if (sendBtn) sendBtn.disabled = true;
+    }
+
+    // Переносить розрахунок у поле «Повідомлення» форми контактів
+    function sendToContacts() {
+      var msgEl = document.getElementById('message');
+      if (!last || !msgEl) return;
+      var text = MARK + '\n' +
+        last.qty + ' шт · ' + last.category + ', ' + last.price + ' $ за одиницю\n' +
+        'Доставка: ' + last.service + ' (' + last.deliveryCost + ' ₴)' +
+        (last.insurance ? ', зі страхуванням' : '') + (last.express ? ', прискорений викуп' : '') + '\n' +
+        'Разом: ' + last.total + ' ₴';
+      var old = msgEl.value;
+      var at = old.indexOf(MARK);
+      // Повторне натискання оновлює свій блок, а текст користувача не втрачається
+      var rest = at === -1 ? old.trim() : old.slice(old.indexOf('\n\n', at) === -1 ? old.length : old.indexOf('\n\n', at) + 2).trim();
+      msgEl.value = (text + (rest ? '\n\n' + rest : '')).slice(0, 500);
+      msgEl.dispatchEvent(new Event('input', { bubbles: true }));
+      var target = document.getElementById('contacts');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      msgEl.focus({ preventScroll: true });
+    }
 
     function calculate() {
       var price = readNumber(priceEl, 'error-price', {
@@ -84,6 +119,18 @@
       show('delivery-cost', fmt.format(delivery) + ' ₴');
       show('insurance-cost', fmt.format(insurance) + ' ₴');
       show('express-cost', fmt.format(express) + ' ₴');
+
+      // Пояснення: чому саме така сума доставки
+      var totalKg = weight * qty;
+      show('delivery-note', d.name + ': ' + d.base + ' ₴ за відправлення + ' + d.perKg + ' ₴/кг × ' +
+        kg.format(totalKg) + ' кг (' + qty + ' × ' + kg.format(weight) + ' кг). Термін: ' + d.days + '.');
+
+      last = {
+        qty: qty, price: price, category: CATEGORY_NAME[categoryEl.value], service: d.name,
+        deliveryCost: fmt.format(delivery), total: fmt.format(total),
+        insurance: insurance > 0, express: express > 0,
+      };
+      if (sendBtn) sendBtn.disabled = false;
     }
 
     // input — для живого введення; change — для select і чекбоксів
@@ -93,6 +140,8 @@
     deliveryEl.addEventListener('change', calculate);
     if (insuranceEl) insuranceEl.addEventListener('change', calculate);
     if (expressEl) expressEl.addEventListener('change', calculate);
+
+    if (sendBtn) sendBtn.addEventListener('click', sendToContacts);
 
     calculate();
   }

@@ -1,12 +1,15 @@
 {
-  "name": "kent-final-release",
+  "name": "kent-site",
   "version": "1.0.0",
   "private": true,
-  "description": "KENT landing: final release (Web Design lab 12)",
+  "description": "KENT: багатосторінковий сайт-каталог (самостійна робота, Технології веб-розробки та дизайну)",
   "scripts": {
     "build:tailwind": "tailwindcss -i tailwind.input.css -o css/tailwind.min.css --minify",
-    "build": "npm run build:tailwind && node scripts/inline-css.js",
-    "start": "serve . -l 3000"
+    "build:css": "npm run build:tailwind && node scripts/inline-css.js",
+    "build:pages": "node scripts/build-pages.js",
+    "build": "npm run build:css && npm run build:pages",
+    "start": "serve . -l 3000",
+    "test": "node scripts/check-site.js"
   },
   "devDependencies": {
     "serve": "14.2.4",

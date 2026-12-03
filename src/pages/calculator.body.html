@@ -1,0 +1,126 @@
+    <!-- ═════════ ВІДЖЕТ: калькулятор вартості викупу та доставки (ЛР11) ═════════ -->
+    <section id="calculator" data-cost-calculator class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8" aria-labelledby="calculator-heading">
+        <h1 id="calculator-heading" class="text-2xl font-extrabold sm:text-3xl lg:text-4xl">Калькулятор вартості викупу</h1>
+        <p class="mt-2 max-w-2xl text-sm text-fg-soft md:text-base">Орієнтовна сума замовлення в гривнях: товар, послуга викупу, доставка та додаткові опції. Розрахунок за демонстраційним курсом 41,50 ₴ за 1 $.</p>
+        <p data-role="item-name" class="mt-2 text-sm font-semibold text-accent" aria-live="polite"></p>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-2">
+            <form id="cost-form" class="grid grid-cols-1 gap-4 rounded-xl border border-kent-border bg-kent-card p-5 sm:grid-cols-2 md:p-6" aria-label="Калькулятор вартості викупу" novalidate>
+                <div>
+                    <label for="item-price" class="mb-1.5 block text-sm font-medium">Ціна товару, $ <abbr title="обов'язкове поле" class="text-accent no-underline">*</abbr></label>
+                    <input type="number" id="item-price" data-role="price" name="price" inputmode="decimal" min="0.01" max="5000" step="0.01" value="100" required aria-describedby="error-price"
+                           class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                    <p id="error-price" data-role="error-price" class="mt-1.5 min-h-5 text-sm text-err" role="alert"></p>
+                </div>
+                <div>
+                    <label for="quantity" class="mb-1.5 block text-sm font-medium">Кількість, шт <abbr title="обов'язкове поле" class="text-accent no-underline">*</abbr></label>
+                    <input type="number" id="quantity" data-role="quantity" name="quantity" inputmode="numeric" min="1" max="20" step="1" value="1" required aria-describedby="error-quantity"
+                           class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                    <p id="error-quantity" data-role="error-quantity" class="mt-1.5 min-h-5 text-sm text-err" role="alert"></p>
+                </div>
+                <div>
+                    <label for="category" class="mb-1.5 block text-sm font-medium">Категорія</label>
+                    <select id="category" data-role="category" name="category" class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                        <option value="shoes">Взуття (≈1,2 кг)</option>
+                        <option value="clothes">Одяг (≈0,6 кг)</option>
+                        <option value="accessories">Аксесуари (≈0,3 кг)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="delivery" class="mb-1.5 block text-sm font-medium">Доставка по Україні</label>
+                    <select id="delivery" data-role="delivery" name="delivery" class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                        <option value="nova">Нова пошта</option>
+                        <option value="ukr">Укрпошта</option>
+                        <option value="meest">Meest</option>
+                    </select>
+                </div>
+                <fieldset class="sm:col-span-2">
+                    <legend class="mb-1 text-sm font-medium">Додатково</legend>
+                    <label for="insurance" class="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-fg-soft">
+                        <input type="checkbox" id="insurance" data-role="insurance" name="insurance" class="h-5 w-5 shrink-0 cursor-pointer accent-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                        Страхування посилки (+2% від вартості товару)
+                    </label>
+                    <label for="express" class="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-fg-soft">
+                        <input type="checkbox" id="express" data-role="express" name="express" class="h-5 w-5 shrink-0 cursor-pointer accent-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                        Прискорений викуп (+250 ₴)
+                    </label>
+                </fieldset>
+            </form>
+
+            <aside class="rounded-xl border border-kent-border bg-kent-card p-5 md:p-6" aria-labelledby="calc-result-heading">
+                <h2 id="calc-result-heading" class="text-lg font-bold">Підсумок</h2>
+                <p class="mt-3 text-sm text-fg-mute">Орієнтовна сума до оплати</p>
+                <p id="total-price" data-role="total" class="mt-1 text-4xl font-extrabold text-accent" aria-live="polite">—</p>
+                <dl class="mt-6 space-y-2 text-sm">
+                    <div class="flex justify-between gap-4 border-b border-kent-border pb-2"><dt class="text-fg-soft">Товар</dt><dd id="bd-goods" data-role="goods" class="font-semibold">—</dd></div>
+                    <div class="flex justify-between gap-4 border-b border-kent-border pb-2"><dt class="text-fg-soft">Послуга викупу (10%, мін. 150 ₴)</dt><dd id="bd-fee" data-role="fee" class="font-semibold">—</dd></div>
+                    <div class="flex justify-between gap-4 border-b border-kent-border pb-2"><dt class="text-fg-soft">Доставка</dt><dd id="bd-delivery" data-role="delivery-cost" class="font-semibold">—</dd></div>
+                    <div class="flex justify-between gap-4 border-b border-kent-border pb-2"><dt class="text-fg-soft">Страхування</dt><dd id="bd-insurance" data-role="insurance-cost" class="font-semibold">—</dd></div>
+                    <div class="flex justify-between gap-4"><dt class="text-fg-soft">Прискорений викуп</dt><dd id="bd-express" data-role="express-cost" class="font-semibold">—</dd></div>
+                </dl>
+                <p data-role="delivery-note" class="mt-3 text-xs leading-relaxed text-fg-mute" aria-live="polite"></p>
+                <button type="button" data-role="send" class="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 text-base font-semibold transition-colors duration-200 hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 text-white">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper-plane"></use></svg> Замовити цей розрахунок
+                </button>
+                <p class="mt-2 text-xs text-fg-mute">Розрахунок підставиться у форму на сторінці «Контакти»: залишиться вказати, як з вами зв'язатися.</p>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ═════════ ІНСТРУМЕНТИ: конвертер + курс валют ═════════ -->
+    <section id="tools" class="border-y border-kent-border bg-kent-alt" aria-labelledby="tools-heading">
+        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+            <h2 id="tools-heading" class="text-2xl font-extrabold sm:text-3xl lg:text-4xl">Інструменти покупця</h2>
+            <p class="mt-2 max-w-2xl text-sm text-fg-soft md:text-base">Дізнайся свій розмір і прикинь ціну зарубіжного товару в гривнях за офіційним курсом НБУ.</p>
+            <div class="mt-8 grid gap-6 lg:grid-cols-2">
+
+                <section id="size-converter" aria-labelledby="size-heading" class="rounded-xl border border-kent-border bg-kent-card p-5 md:p-6">
+                    <h3 id="size-heading" class="text-lg font-bold">Конвертер розмірів</h3>
+                    <form id="size-form" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Конвертер розмірів" novalidate>
+                        <div>
+                            <label for="size-input" class="sr-only">Ваш розмір</label>
+                            <input type="text" id="size-input" placeholder="Ваш розмір (S, M, L, XL)" autocomplete="off" class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg placeholder:text-fg-mute transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                        </div>
+                        <div>
+                            <label for="brand-select" class="sr-only">Бренд або категорія</label>
+                            <select id="brand-select" class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg placeholder:text-fg-mute transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                                <option value="">Бренд / Категорія</option>
+                                <option value="nike">Nike</option>
+                                <option value="jordan">Jordan</option>
+                                <option value="adidas">Adidas</option>
+                                <option value="zara">Zara</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 text-sm font-semibold transition-colors duration-200 hover:bg-brand-700 sm:col-span-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 text-white">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrows-left-right"></use></svg> Конвертувати
+                        </button>
+                    </form>
+                    <output id="size-result" for="size-input brand-select" aria-live="polite" class="mt-4 flex min-h-11 items-center gap-2 text-sm font-semibold text-accent">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg><span id="size-result-text">EU 38 / UK 6 / US 8</span>
+                    </output>
+                </section>
+
+                <!-- WIDGET: інформер курсів валют НБУ (open data API, оновлюється при завантаженні сторінки) -->
+                <aside id="rates" aria-labelledby="rates-heading" class="rounded-xl border border-kent-border bg-kent-card p-5 md:p-6">
+                    <h3 id="rates-heading" class="text-lg font-bold">Курс валют НБУ</h3>
+                    <p class="mt-1 text-sm text-fg-mute">Станом на <time id="rates-date" datetime="">—</time></p>
+                    <dl id="rates-list" class="mt-4 grid grid-cols-3 gap-3 text-center" aria-live="polite">
+                        <div class="rounded-lg bg-kent-bg p-3"><dt class="text-xs font-semibold text-fg-mute">USD</dt><dd class="mt-1 text-lg font-extrabold" data-rate="USD">—</dd></div>
+                        <div class="rounded-lg bg-kent-bg p-3"><dt class="text-xs font-semibold text-fg-mute">EUR</dt><dd class="mt-1 text-lg font-extrabold" data-rate="EUR">—</dd></div>
+                        <div class="rounded-lg bg-kent-bg p-3"><dt class="text-xs font-semibold text-fg-mute">PLN</dt><dd class="mt-1 text-lg font-extrabold" data-rate="PLN">—</dd></div>
+                    </dl>
+                    <form id="rates-form" class="mt-4 grid grid-cols-[1fr_auto] gap-3" aria-label="Калькулятор ціни в гривнях" novalidate>
+                        <div>
+                            <label for="rates-amount" class="sr-only">Ціна товару у валюті</label>
+                            <input type="number" id="rates-amount" inputmode="decimal" min="0" step="0.01" placeholder="Ціна товару" class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg placeholder:text-fg-mute transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                        </div>
+                        <div>
+                            <label for="rates-currency" class="sr-only">Валюта</label>
+                            <select id="rates-currency" class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg placeholder:text-fg-mute transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50"><option>USD</option><option>EUR</option><option>PLN</option></select>
+                        </div>
+                    </form>
+                    <p id="rates-result" class="mt-3 min-h-6 text-sm font-semibold text-accent" aria-live="polite">Введіть ціну, щоб побачити суму в гривнях.</p>
+                </aside>
+            </div>
+        </div>
+    </section>

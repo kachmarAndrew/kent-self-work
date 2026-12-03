@@ -1,4 +1,5 @@
-// Вбудовує зібраний Tailwind (css/tailwind.min.css) і css/custom-styles.css у <style id="critical-css"> в index.html.
+// Вбудовує зібраний Tailwind (css/tailwind.min.css) і css/custom-styles.css у <style id="critical-css"> в src/partials/head-top.html.
+// build-pages.js бере цей блок і кладе в кожну зі сторінок, тому CSS не блокує перший показ (FCP/LCP).
 // Запуск: node scripts/inline-css.js (або npm run build). Джерела CSS залишаються окремими файлами.
 const fs = require('fs');
 const path = require('path');
@@ -16,15 +17,10 @@ const tailwind = read('css/tailwind.min.css').trim();
 const custom = minify(read('css/custom-styles.css')).replace(/\.\.\/assets\//g, 'assets/');
 const block = `<style id="critical-css">/*BUILD:START*/${tailwind}${custom}/*BUILD:END*/</style>`;
 
-let html = read('index.html');
+const target = 'src/partials/head-top.html';
+let html = read(target);
 const re = /<style id="critical-css">[\s\S]*?<\/style>/;
-if (re.test(html)) {
-  html = html.replace(re, () => block);
-} else {
-  // перший запуск: замінюємо підключення двох файлів
-  html = html
-    .replace(/ *<link rel="stylesheet" href="css\/tailwind\.min\.css">\n/, '')
-    .replace(/ *<link rel="stylesheet" href="css\/custom-styles\.css">\n/, () => `    ${block}\n`);
-}
-fs.writeFileSync(path.join(root, 'index.html'), html);
+if (!re.test(html)) throw new Error('У ' + target + ' немає <style id="critical-css">');
+html = html.replace(re, () => block);
+fs.writeFileSync(path.join(root, target), html);
 console.log('critical CSS inlined:', Math.round((tailwind.length + custom.length) / 1024) + ' KB');

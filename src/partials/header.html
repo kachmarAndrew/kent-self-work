@@ -1,0 +1,40 @@
+<!-- ═════════ HEADER (спільний для всіх сторінок; {{cur:x}} → aria-current для активної) ═════════ -->
+<header class="sticky top-0 z-40 border-b border-kent-border bg-kent-bg/95 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <a href="index.html" class="flex min-h-11 shrink-0 items-center gap-2 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500" aria-label="KENT — на головну">
+            <img src="assets/images/logo-kent.webp" alt="Логотип KENT: вішалка з біркою" width="40" height="40" class="h-10 w-10 rounded-lg bg-white object-cover">
+            <span class="text-xl font-extrabold tracking-wide">KE<span class="logo-accent">N</span>T</span>
+        </a>
+        <nav class="hidden lg:block" aria-label="Головна навігація">
+            <ul class="flex items-center gap-1">
+                <li><a href="index.html"{{cur:index}} class="nav-link inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-fg-soft transition-colors duration-200 hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">Головна</a></li>
+                <li><a href="catalog.html"{{cur:catalog}} class="nav-link inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-fg-soft transition-colors duration-200 hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">Каталог</a></li>
+                <li><a href="calculator.html"{{cur:calculator}} class="nav-link inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-fg-soft transition-colors duration-200 hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">Калькулятор</a></li>
+                <li><a href="about.html"{{cur:about}} class="nav-link inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-fg-soft transition-colors duration-200 hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">Про нас</a></li>
+                <li><a href="contacts.html"{{cur:contacts}} class="nav-link inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-fg-soft transition-colors duration-200 hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">Контакти</a></li>
+            </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+            <button type="button" id="theme-toggle" aria-pressed="false" aria-label="Увімкнути світлу тему"
+                    class="grid h-11 w-11 place-items-center rounded-lg text-fg transition-colors duration-200 hover:bg-kent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                <svg class="icon theme-icon-moon text-lg" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg>
+                <svg class="icon theme-icon-sun text-lg" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>
+            </button>
+            <a href="catalog.html" class="hidden min-h-11 items-center rounded-lg bg-brand-600 px-5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-700 sm:inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">До каталогу</a>
+            <button type="button" id="menu-toggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu"
+                    class="grid h-11 w-11 place-items-center rounded-lg text-fg transition-colors duration-200 hover:bg-kent-hover lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                <svg class="icon text-lg" aria-hidden="true" id="menu-icon" focusable="false"><use href="#i-bars"></use></svg>
+            </button>
+        </div>
+    </div>
+    <nav id="mobile-menu" class="hidden border-t border-kent-border bg-kent-bg lg:hidden" aria-label="Мобільна навігація">
+        <ul class="mx-auto max-w-7xl space-y-1 px-4 py-3 sm:px-6">
+            <li><a href="index.html"{{cur:index}} class="flex min-h-11 items-center rounded-md px-3 text-base font-medium text-fg-soft transition-colors duration-200 hover:bg-kent-hover hover:text-fg aria-[current=page]:bg-kent-hover aria-[current=page]:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">Головна</a></li>
+            <li><a href="catalog.html"{{cur:catalog}} class="flex min-h-11 items-center rounded-md px-3 text-base font-medium text-fg-soft transition-colors duration-200 hover:bg-kent-hover hover:text-fg aria-[current=page]:bg-kent-hover aria-[current=page]:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">Каталог</a></li>
+            <li><a href="calculator.html"{{cur:calculator}} class="flex min-h-11 items-center rounded-md px-3 text-base font-medium text-fg-soft transition-colors duration-200 hover:bg-kent-hover hover:text-fg aria-[current=page]:bg-kent-hover aria-[current=page]:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">Калькулятор</a></li>
+            <li><a href="about.html"{{cur:about}} class="flex min-h-11 items-center rounded-md px-3 text-base font-medium text-fg-soft transition-colors duration-200 hover:bg-kent-hover hover:text-fg aria-[current=page]:bg-kent-hover aria-[current=page]:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">Про нас</a></li>
+            <li><a href="contacts.html"{{cur:contacts}} class="flex min-h-11 items-center rounded-md px-3 text-base font-medium text-fg-soft transition-colors duration-200 hover:bg-kent-hover hover:text-fg aria-[current=page]:bg-kent-hover aria-[current=page]:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">Контакти</a></li>
+            <li><a href="catalog.html" class="mt-2 flex min-h-11 items-center justify-center rounded-lg bg-brand-600 px-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">До каталогу</a></li>
+        </ul>
+    </nav>
+</header>

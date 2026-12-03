@@ -1,0 +1,108 @@
+    <!-- ═════════ КАТЕГОРІЇ ═════════ -->
+    <section id="catalog" class="bg-kent-alt" aria-labelledby="categories-heading">
+        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+            <h1 id="categories-heading" class="text-2xl font-extrabold sm:text-3xl lg:text-4xl">Популярні категорії</h1>
+            <p class="mt-2 text-sm text-fg-soft md:text-base">Одяг та взуття зі знижками від провідних брендів</p>
+            <ul class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6">
+                <li>
+                    <a href="#deals" class="group relative block overflow-hidden rounded-xl border border-kent-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                        <figure>
+                            <img src="assets/images/sneakers-collage-480.webp" srcset="assets/images/sneakers-collage-480.webp 480w, assets/images/sneakers-collage.webp 640w" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Колекція кросівок Air Jordan 1 у різних кольорах" width="640" height="800" loading="lazy" decoding="async"
+                                 class="aspect-[4/5] w-full object-cover object-center transition duration-500 group-hover:scale-105 motion-reduce:transition-none">
+                            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 pt-12 text-white">
+                                <span class="block text-base font-bold md:text-lg">Кросівки Jordan</span>
+                                <span class="block text-sm text-neutral-200">Air Jordan 1 та інші</span>
+                            </figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li>
+                    <a href="#deals" class="group relative block overflow-hidden rounded-xl border border-kent-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                        <figure>
+                            <img src="assets/images/jordan-23-poster-480.webp" srcset="assets/images/jordan-23-poster-480.webp 480w, assets/images/jordan-23-poster.webp 640w" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Постер із баскетболістом у джерсі номер 23" width="640" height="800" loading="lazy" decoding="async"
+                                 class="aspect-[4/5] w-full object-cover object-top transition duration-500 group-hover:scale-105 motion-reduce:transition-none">
+                            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 pt-12 text-white">
+                                <span class="block text-base font-bold md:text-lg">Баскетбольний одяг</span>
+                                <span class="block text-sm text-neutral-200">Джерсі та форма</span>
+                            </figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li>
+                    <a href="#deals" class="group relative block overflow-hidden rounded-xl border border-kent-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                        <figure>
+                            <img src="assets/images/travis-painting-480.webp" srcset="assets/images/travis-painting-480.webp 480w, assets/images/travis-painting.webp 640w" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Намальовані кросівки Air Jordan 1 коричневого кольору з рожевою шнурівкою" width="640" height="800" loading="lazy" decoding="async"
+                                 class="aspect-[4/5] w-full object-cover object-center transition duration-500 group-hover:scale-105 motion-reduce:transition-none">
+                            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 pt-12 text-white">
+                                <span class="block text-base font-bold md:text-lg">Лімітовані релізи</span>
+                                <span class="block text-sm text-neutral-200">Рідкісні моделі</span>
+                            </figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li>
+                    <a href="#deals" class="group relative block overflow-hidden rounded-xl border border-kent-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                        <figure>
+                            <img src="assets/images/jordan-jump-poster-480.webp" srcset="assets/images/jordan-jump-poster-480.webp 480w, assets/images/jordan-jump-poster.webp 640w" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Ретро-постер зі стрибком баскетболіста на тлі міста" width="640" height="800" loading="lazy" decoding="async"
+                                 class="aspect-[4/5] w-full object-cover object-center transition duration-500 group-hover:scale-105 motion-reduce:transition-none">
+                            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 pt-12 text-white">
+                                <span class="block text-base font-bold md:text-lg">Ретро-колекція</span>
+                                <span class="block text-sm text-neutral-200">Класика 90-х</span>
+                            </figcaption>
+                        </figure>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ═════════ ТОВАРИ: рендеряться з data.json через fetch (js/catalog.js) ═════════ -->
+    <section id="deals" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8" aria-labelledby="products-heading">
+        <h2 id="products-heading" class="text-2xl font-extrabold sm:text-3xl lg:text-4xl">Найбільші знижки сьогодні</h2>
+        <p class="mt-2 text-sm text-fg-soft md:text-base">Товари з підтвердженою економією. Оберіть категорію або знайдіть модель за назвою.</p>
+
+        <form id="catalog-filters" class="mt-8 grid grid-cols-1 gap-4 rounded-xl border border-kent-border bg-kent-card p-4 sm:grid-cols-2 lg:grid-cols-5 md:p-5" aria-label="Фільтри каталогу" novalidate>
+            <div class="lg:col-span-2">
+                <label for="f-search" class="mb-1.5 block text-sm font-medium">Пошук</label>
+                <input type="search" id="f-search" autocomplete="off" maxlength="60" placeholder="Назва або бренд" class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg placeholder:text-fg-mute transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+            </div>
+            <div>
+                <label for="f-category" class="mb-1.5 block text-sm font-medium">Категорія</label>
+                <select id="f-category" class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                    <option value="all">Усі</option>
+                    <option value="shoes">Взуття</option>
+                    <option value="clothes">Одяг</option>
+                </select>
+            </div>
+            <div>
+                <label for="f-sort" class="mb-1.5 block text-sm font-medium">Сортування</label>
+                <select id="f-sort" class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                    <option value="discount">Найбільша знижка</option>
+                    <option value="price-asc">Спершу дешевші</option>
+                    <option value="price-desc">Спершу дорожчі</option>
+                    <option value="new">Новинки</option>
+                </select>
+            </div>
+            <div class="flex flex-col justify-end">
+                <label for="f-stock" class="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-fg-soft">
+                    <input type="checkbox" id="f-stock" class="h-5 w-5 shrink-0 cursor-pointer accent-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                    Лише в наявності
+                </label>
+            </div>
+        </form>
+
+        <p id="catalog-count" class="mt-4 min-h-5 text-sm text-fg-mute" role="status" aria-live="polite"></p>
+        <ul id="catalog-list" class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+            <li class="col-span-full rounded-xl border border-kent-border bg-kent-card p-6 text-fg-soft">Завантажуємо каталог…</li>
+        </ul>
+        <div id="catalog-empty" class="mt-6 hidden rounded-xl border border-kent-border bg-kent-card p-6 text-center" role="status">
+            <p class="font-semibold">Нічого не знайдено</p>
+            <p class="mt-1 text-sm text-fg-soft">Змініть запит або скиньте фільтри.</p>
+            <button type="button" id="catalog-reset" class="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg border border-kent-line px-5 text-sm font-semibold transition-colors duration-200 hover:bg-kent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">Скинути фільтри</button>
+        </div>
+        <div id="catalog-error" class="mt-6 hidden rounded-xl border border-red-500/60 bg-kent-card p-6" role="alert">
+            <p class="font-semibold text-err">Не вдалося завантажити каталог</p>
+            <p class="mt-1 text-sm text-fg-soft">Перевірте підключення до мережі й спробуйте ще раз. Якщо сторінку відкрито як файл, запустіть її через локальний сервер.</p>
+            <button type="button" id="catalog-retry" class="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-600 px-5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">Спробувати знову</button>
+        </div>
+    </section>

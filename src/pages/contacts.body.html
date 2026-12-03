@@ -1,0 +1,92 @@
+    <!-- ═════════ КОНТАКТИ + MAP ═════════ -->
+    <section id="contacts" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8" aria-labelledby="contacts-heading">
+        <h1 id="contacts-heading" class="text-2xl font-extrabold sm:text-3xl lg:text-4xl">Контакти</h1>
+        <p class="mt-2 text-sm text-fg-soft md:text-base">Напишіть нам — відповімо протягом 2 годин у робочий час</p>
+        <div class="mt-8 grid gap-8 lg:grid-cols-2">
+            <form id="contact-form" name="contact" novalidate class="grid grid-cols-1 gap-4" aria-label="Форма зворотного зв'язку">
+<div>
+                    <label for="name" class="mb-1.5 block text-sm font-medium">Ім'я <abbr title="обов'язкове поле" class="text-accent no-underline">*</abbr></label>
+                    <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="nameError" aria-invalid="false"
+                           class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                    <p id="nameError" class="mt-1.5 min-h-5 invisible text-sm text-err" role="alert"></p>
+                </div>
+
+                <div>
+                    <label for="email" class="mb-1.5 block text-sm font-medium">Електронна пошта <abbr title="обов'язкове поле" class="text-accent no-underline">*</abbr></label>
+                    <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="emailError" aria-invalid="false"
+                           class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                    <p id="emailError" class="mt-1.5 min-h-5 invisible text-sm text-err" role="alert"></p>
+                </div>
+
+                <div>
+                    <label for="phone" class="mb-1.5 block text-sm font-medium">Телефон <abbr title="обов'язкове поле" class="text-accent no-underline">*</abbr></label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required aria-describedby="phoneHint phoneError" aria-invalid="false"
+                           class="min-h-11 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                    <small id="phoneHint" class="mt-1 block text-xs text-fg-mute">Формат: +380XXXXXXXXX (без пробілів)</small>
+                    <p id="phoneError" class="mt-1.5 min-h-5 invisible text-sm text-err" role="alert"></p>
+                </div>
+
+                <div>
+                    <label for="message" class="mb-1.5 block text-sm font-medium">Повідомлення <abbr title="обов'язкове поле" class="text-accent no-underline">*</abbr></label>
+                    <textarea id="message" name="message" rows="5" maxlength="500" required aria-describedby="messageHint messageError" aria-invalid="false"
+                              class="min-h-32 w-full resize-y rounded-lg border border-kent-border bg-kent-bg p-4 text-base text-fg transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50"></textarea>
+                    <p id="draftNote" class="mt-1 hidden text-xs font-medium text-accent">Розрахунок з калькулятора вже додано. Допишіть побажання за потреби.</p>
+                    <small id="messageHint" class="mt-1 block text-xs text-fg-mute">Від 10 до 500 символів</small>
+                    <p id="messageError" class="mt-1.5 min-h-5 invisible text-sm text-err" role="alert"></p>
+                </div>
+
+                <div>
+                    <label for="agreement" class="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-fg-soft">
+                        <input type="checkbox" id="agreement" name="agreement" required aria-describedby="agreementError" aria-invalid="false"
+                               class="h-5 w-5 shrink-0 cursor-pointer accent-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                        Я погоджуюсь на обробку персональних даних
+                    </label>
+                    <p id="agreementError" class="mt-1 min-h-5 invisible text-sm text-err" role="alert"></p>
+                </div>
+
+                                <button type="submit" id="submitBtn" class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 text-base font-semibold transition-colors duration-200 hover:bg-brand-700 sm:w-auto sm:justify-self-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 text-white">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper-plane"></use></svg> Надіслати повідомлення
+                </button>
+            </form>
+
+            <div class="flex flex-col gap-4">
+                <address class="not-italic text-fg-soft">
+                    <p class="flex items-start gap-3"><svg class="icon mt-1 text-accent" aria-hidden="true" focusable="false"><use href="#i-location-dot"></use></svg><span>м. Львів, пл. Ринок, 1<br><span class="text-sm text-fg-mute">Офіс та пункт самовивозу</span></span></p>
+                    <p class="mt-3"><a href="mailto:hello@kent.ua" class="inline-flex min-h-11 items-center gap-3 rounded transition-colors duration-200 hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"><svg class="icon text-accent" aria-hidden="true" focusable="false"><use href="#i-envelope"></use></svg> hello@kent.ua</a></p>
+                </address>
+                <!-- MEDIA: Google Maps — висота задана контейнером, lazy-завантаження, title для скрінрідерів -->
+                <div class="h-72 w-full overflow-hidden rounded-xl border border-kent-border shadow-lg lg:h-auto lg:min-h-80 lg:flex-1">
+                    <iframe class="h-full w-full border-0"
+                            src="https://www.google.com/maps?q=%D0%BF%D0%BB.%20%D0%A0%D0%B8%D0%BD%D0%BE%D0%BA%2C%201%2C%20%D0%9B%D1%8C%D0%B2%D1%96%D0%B2&amp;z=16&amp;output=embed"
+                            title="Карта Google: офіс KENT, м. Львів, пл. Ринок, 1"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════ QR-КОД: відкрити сторінку на телефоні (ЛР12) ═════════ -->
+    <section id="qr" class="border-y border-kent-border bg-kent-alt" aria-labelledby="qr-heading">
+        <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-2 lg:px-8">
+            <div>
+                <h2 id="qr-heading" class="text-2xl font-extrabold sm:text-3xl lg:text-4xl">Відкрийте KENT на телефоні</h2>
+                <p class="mt-2 max-w-xl text-sm text-fg-soft md:text-base">Наведіть камеру на QR-код або вставте будь-яке посилання, щоб створити власний код. Посилання завжди показується текстом поруч.</p>
+                <div class="mt-6 max-w-xl">
+                    <label for="qr-text" class="mb-1.5 block text-sm font-medium">Посилання для QR-коду</label>
+                    <div class="flex flex-col gap-3 sm:flex-row">
+                        <input type="url" id="qr-text" inputmode="url" autocomplete="off" maxlength="1000" aria-describedby="qr-error" aria-invalid="false"
+                               class="min-h-12 w-full rounded-lg border border-kent-border bg-kent-bg px-4 text-base text-fg transition-colors duration-200 hover:border-kent-line focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                        <button type="button" id="qr-generate"
+                                class="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-brand-600 px-6 text-base font-semibold transition duration-200 hover:bg-brand-700 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 text-white">Створити QR</button>
+                    </div>
+                    <p id="qr-error" class="mt-1.5 min-h-5 text-sm text-err" role="alert"></p>
+                </div>
+            </div>
+            <figure class="mx-auto flex flex-col items-center gap-3">
+                <div class="rounded-xl bg-white p-3"><div id="qrcode" class="h-48 w-48"></div></div>
+                <figcaption class="max-w-xs break-all text-center text-sm text-fg-soft"><span id="qr-link-wrap"><span id="qr-link" data-link-class="underline hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">—</span></span></figcaption>
+            </figure>
+        </div>
+    </section>

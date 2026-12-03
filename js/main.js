@@ -82,4 +82,23 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }).catch(() => { /* без CDN зображення відкриваються звичайним переходом за посиланням */ });
   });
+
+  // ───── YouTube-фасад: iframe створюється лише після кліку (немає сторонніх запитів і cookie до цього) ─────
+  const ytBtn = document.getElementById('yt-play');
+  const ytBox = document.getElementById('yt-box');
+  if (ytBtn && ytBox) {
+    ytBtn.addEventListener('click', () => {
+      const id = ytBtn.dataset.videoId;
+      if (!/^[\w-]{11}$/.test(id || '')) return; // ідентифікатор відео має бути рівно 11 символів
+      const frame = document.createElement('iframe');
+      frame.className = 'absolute inset-0 h-full w-full border-0';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&autoplay=1';
+      frame.title = ytBtn.dataset.videoTitle || 'Відео YouTube';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      ytBox.replaceChildren(frame);
+      frame.focus();
+    });
+  }
 });

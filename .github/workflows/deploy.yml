@@ -32,13 +32,16 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build CSS (Tailwind + inline critical CSS)
+      - name: Build site (Tailwind, critical CSS, 5 pages from partials)
         run: npm run build
+
+      - name: Site checks (links, anchors, meta tags, data.json, secrets)
+        run: npm test
 
       - name: Prepare site folder
         run: |
           mkdir _site
-          cp -r index.html robots.txt sitemap.xml _headers assets css js _site/
+          cp -r index.html catalog.html calculator.html about.html contacts.html data.json robots.txt sitemap.xml _headers assets css js _site/
 
       - name: Lighthouse CI (all categories must be >= 90)
         uses: treosh/lighthouse-ci-action@v12

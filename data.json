@@ -1,0 +1,130 @@
+{
+  "updated": "2026-12-04",
+  "currency": "UAH",
+  "products": [
+    {
+      "id": 1,
+      "name": "Air Jordan 1 High Chicago",
+      "brand": "Nike",
+      "category": "shoes",
+      "price": 2890,
+      "oldPrice": 5200,
+      "discount": 44,
+      "image": "assets/images/sneakers-collage.webp",
+      "image480": "assets/images/sneakers-collage-480.webp",
+      "alt": "Кросівки Air Jordan 1 High",
+      "position": "object-top",
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "stock": 6,
+      "added": "2026-11-20"
+    },
+    {
+      "id": 2,
+      "name": "Air Jordan 1 Mocha Low",
+      "brand": "Jordan",
+      "category": "shoes",
+      "price": 3190,
+      "oldPrice": 5100,
+      "discount": 37,
+      "image": "assets/images/travis-painting.webp",
+      "image480": "assets/images/travis-painting-480.webp",
+      "alt": "Коричневі кросівки Air Jordan 1",
+      "position": "object-center",
+      "sizes": [
+        "39",
+        "40",
+        "41",
+        "42"
+      ],
+      "stock": 3,
+      "added": "2026-11-25"
+    },
+    {
+      "id": 3,
+      "name": "Jumpman Poster Tee",
+      "brand": "Jordan",
+      "category": "clothes",
+      "price": 1890,
+      "oldPrice": 3900,
+      "discount": 52,
+      "image": "assets/images/jordan-jump-poster.webp",
+      "image480": "assets/images/jordan-jump-poster-480.webp",
+      "alt": "Принт зі стрибком баскетболіста",
+      "position": "object-center",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "stock": 14,
+      "added": "2026-12-01"
+    },
+    {
+      "id": 4,
+      "name": "Jersey #23 Retro Red",
+      "brand": "Chicago Bulls",
+      "category": "clothes",
+      "price": 890,
+      "oldPrice": 1250,
+      "discount": 29,
+      "image": "assets/images/jordan-23-poster.webp",
+      "image480": "assets/images/jordan-23-poster-480.webp",
+      "alt": "Червоне баскетбольне джерсі з номером 23",
+      "position": "object-top",
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "stock": 8,
+      "added": "2026-11-10"
+    },
+    {
+      "id": 5,
+      "name": "Dunk Contest Red Jersey",
+      "brand": "Nike",
+      "category": "clothes",
+      "price": 1290,
+      "oldPrice": 3200,
+      "discount": 60,
+      "image": "assets/images/hero-bg.webp",
+      "image480": null,
+      "alt": "Червона форма Chicago Bulls для слем-данку",
+      "position": "object-center",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "stock": 0,
+      "added": "2026-10-28"
+    },
+    {
+      "id": 6,
+      "name": "Air Jordan 1 Mid Brown",
+      "brand": "Jordan",
+      "category": "shoes",
+      "price": 2490,
+      "oldPrice": 3700,
+      "discount": 33,
+      "image": "assets/images/sneakers-collage.webp",
+      "image480": "assets/images/sneakers-collage-480.webp",
+      "alt": "Кросівки Air Jordan 1 Mid коричневі",
+      "position": "object-center",
+      "sizes": [
+        "41",
+        "42",
+        "43"
+      ],
+      "stock": 5,
+      "added": "2026-11-30"
+    }
+  ]
+}

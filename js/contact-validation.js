@@ -180,4 +180,21 @@ form.addEventListener('submit', (event) => {
   submitting = false;
 });
 
+// ---------- Чернетка з калькулятора ----------
+// Калькулятор зберігає розрахунок у sessionStorage і відкриває цю сторінку: підставляємо його в «Повідомлення».
+// Ключ видаляється одразу, тому оновлення сторінки не повертає старий текст поверх того, що ввів користувач.
+(function applyCalcDraft() {
+  var draft = null;
+  try {
+    draft = sessionStorage.getItem('kent-calc-draft');
+    if (draft) sessionStorage.removeItem('kent-calc-draft');
+  } catch (e) { return; }
+  if (!draft || fields.message.value) return;
+  fields.message.value = draft.slice(0, MESSAGE_MAX);
+  var note = document.getElementById('draftNote');
+  if (note) note.classList.remove('hidden');
+  fields.message.focus({ preventScroll: false });
+  fields.message.setSelectionRange(fields.message.value.length, fields.message.value.length);
+})();
+
 })();

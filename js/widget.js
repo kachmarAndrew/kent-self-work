@@ -14,6 +14,7 @@
   };
   var CATEGORY_NAME = { shoes: 'Взуття', clothes: 'Одяг', accessories: 'Аксесуари' };
   var MARK = 'Розрахунок з калькулятора:';
+  var DRAFT_KEY = 'kent-calc-draft';
   var kg = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 1 });
   var FEE_RATE = 0.1, FEE_MIN = 150, INSURANCE_RATE = 0.02, EXPRESS_PRICE = 250;
   var fmt = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 0 });
@@ -69,25 +70,34 @@
       if (sendBtn) sendBtn.disabled = true;
     }
 
-    // Переносить розрахунок у поле «Повідомлення» форми контактів
+    // Передає розрахунок на сторінку контактів: форма там підставить текст у поле «Повідомлення»
     function sendToContacts() {
-      var msgEl = document.getElementById('message');
-      if (!last || !msgEl) return;
+      if (!last) return;
       var text = MARK + '\n' +
+        (itemName ? 'Товар: ' + itemName + '\n' : '') +
         last.qty + ' шт · ' + last.category + ', ' + last.price + ' $ за одиницю\n' +
         'Доставка: ' + last.service + ' (' + last.deliveryCost + ' ₴)' +
         (last.insurance ? ', зі страхуванням' : '') + (last.express ? ', прискорений викуп' : '') + '\n' +
         'Разом: ' + last.total + ' ₴';
-      var old = msgEl.value;
-      var at = old.indexOf(MARK);
-      // Повторне натискання оновлює свій блок, а текст користувача не втрачається
-      var rest = at === -1 ? old.trim() : old.slice(old.indexOf('\n\n', at) === -1 ? old.length : old.indexOf('\n\n', at) + 2).trim();
-      msgEl.value = (text + (rest ? '\n\n' + rest : '')).slice(0, 500);
-      msgEl.dispatchEvent(new Event('input', { bubbles: true }));
-      var target = document.getElementById('contacts');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      msgEl.focus({ preventScroll: true });
+      try { sessionStorage.setItem(DRAFT_KEY, text.slice(0, 500)); } catch (e) { /* без збереження перехід усе одно відбудеться */ }
+      location.href = 'contacts.html#contact-form';
     }
+
+    // Параметри з каталогу: calculator.html?price=69.6&category=shoes&item=Air+Jordan
+    var itemName = '';
+    (function applyQuery() {
+      var p;
+      try { p = new URLSearchParams(location.search); } catch (e) { return; }
+      var price = Number(p.get('price'));
+      if (p.has('price') && Number.isFinite(price) && price >= LIMITS.priceMin && price <= LIMITS.priceMax) priceEl.value = price.toFixed(2);
+      var cat = p.get('category');
+      if (cat && Object.prototype.hasOwnProperty.call(WEIGHT, cat)) categoryEl.value = cat;
+      var item = (p.get('item') || '').trim().slice(0, 80);
+      if (item) {
+        itemName = item;
+        show('item-name', 'Розрахунок для: ' + item);
+      }
+    })();
 
     function calculate() {
       var price = readNumber(priceEl, 'error-price', {

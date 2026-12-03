@@ -70,6 +70,14 @@
       box.setAttribute('role', 'img');
       box.setAttribute('aria-label', 'QR-код для посилання ' + res.value);
       // Посилання показуємо і текстом: його можна скопіювати, якщо QR не зчитується
+      // Заглушка «—» стає справжнім посиланням лише тепер, коли є що відкривати
+      if (linkEl.tagName !== 'A') {
+        var a = document.createElement('a');
+        a.id = 'qr-link';
+        a.className = linkEl.getAttribute('data-link-class') || '';
+        linkEl.replaceWith(a);
+        linkEl = a;
+      }
       linkEl.textContent = res.value;
       linkEl.href = res.value;
     }).catch(function () {
